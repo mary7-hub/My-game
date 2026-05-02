@@ -1,0 +1,40 @@
+body { 
+  background: #1a1a1a; 
+  overflow: hidden; 
+  color: #00FF00; 
+  font-family: monospace; 
+  transition: background 0.1s; 
+}
+
+#player { 
+  font-size: 50px; 
+  position: absolute; 
+  pointer-events: none; /* ТЕПЕРЬ ОН ПРОЗРАЧЕН ДЛЯ КЛИКА */
+  z-index: 100; 
+}
+
+#groom { 
+  position: absolute; 
+  font-size: 50px; 
+  pointer-events: none; /* И ГРОМ НЕ МЕШАЕТ */
+  transition: all 0.5s; 
+  z-index: 90; 
+}
+
+#score { 
+  font-size: 24px; 
+  padding: 20px; 
+  position: relative; 
+  z-index: 101; 
+  pointer-events: none;
+}
+
+.item, .boss { 
+  position: absolute; 
+  font-size: 40px; 
+  cursor: pointer; 
+  z-index: 95; /* ПРЕДМЕТЫ ВЫШЕ ГРОМА */
+}
+
+.shake { animation: shake 0.2s; }
+@keyframes shake { 0% { transform: translate(1px, 1px); } 50% { transform: translate(-3px, -2px); } 100% { transform: translate(0, 0); } }
